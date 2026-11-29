@@ -93,7 +93,7 @@ page_start('Team — ' . app_name(), '../');
 <?php endif; ?>
 
 <section class="card">
-    <h2>Organisers</h2>
+    <h2>Organisers <?= help_tip('Everyone who can log in. 🔔 shows how many of their devices get door alerts; 🔕 means they won’t be notified when someone knocks.', 'team') ?></h2>
     <ul class="knocks">
         <?php foreach ($team as $t): ?>
             <li class="knock">
@@ -121,7 +121,7 @@ page_start('Team — ' . app_name(), '../');
 
 <?php if ($admin): ?>
 <section class="card">
-    <h2>Add an organiser</h2>
+    <h2>Add an organiser <?= help_tip('Create a login for a new organiser, then send them the organiser page link and their password. They can change the password themselves after logging in.', 'team') ?></h2>
     <form method="post">
         <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
         <input type="hidden" name="action" value="add">
@@ -136,7 +136,7 @@ page_start('Team — ' . app_name(), '../');
 </section>
 <?php else: ?>
 <section class="card">
-    <h2>🔒 Manage the team</h2>
+    <h2>🔒 Manage the team <?= help_tip('Adding or removing organisers needs the admin access word set in config.php on the server. Ask whoever set up the app if you don’t know it.', 'team') ?></h2>
     <p class="muted">Enter the admin access word to add or remove organisers.</p>
     <form method="post">
         <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
@@ -149,7 +149,14 @@ page_start('Team — ' . app_name(), '../');
 <?php endif; ?>
 
 <section class="card">
-    <h2>Change my password</h2>
+    <h2>App updates <?= help_tip('Install a newer version from GitHub. Your settings, organisers and events are kept, and a backup is made first.', 'updates') ?></h2>
+    <p class="muted">You're running version <?= h(APP_VERSION) ?>. Check for a newer version and install it from GitHub
+       (needs the admin access word).</p>
+    <a class="btn secondary" href="update.php">Check for updates</a>
+</section>
+
+<section class="card">
+    <h2>Change my password <?= help_tip('Changes the password for your own login only. You’ll stay logged in on this device.', 'team') ?></h2>
     <form method="post">
         <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
         <input type="hidden" name="action" value="password">

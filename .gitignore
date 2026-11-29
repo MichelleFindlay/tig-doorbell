@@ -5,5 +5,10 @@
 /data/*.sqlite*
 /data/db-name.php
 
+# Updater backups, temp files and lock.
+/data/backups/
+/data/update-*
+/data/update.lock
+
 # Build output
 /dist/

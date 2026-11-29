@@ -73,19 +73,40 @@ return [
         // Card and button roundness in pixels (0 = square corners, max 40).
         'corner_radius' => 20,
 
-        // Override individual colours of the chosen scheme (hex like '#e4572e', rgb(), hsl() or a CSS colour name).
-        // Leave empty to use the scheme as-is. Available keys:
-        //   background, card, text, muted, accent, accent_text, link, success, border, error_bg, error_text
-        // The 'trans' scheme uses flag blue #5BCEFA for buttons in light mode and flag pink #F5A9B8 in dark mode.
+        // Override individual colours of the chosen scheme. Each mode has its own list, so light and dark
+        // can be tuned separately. Uncomment a line (remove the //) and change the value to use it; anything
+        // left commented keeps the scheme's colour. The values shown are the 'trans' scheme's own colours.
+        // Accepted: hex ('#e4572e'), rgb(), hsl() or a CSS colour name ('white'). Anything else is ignored.
+        // Tip: keep text readable: 'accent_text' must contrast with 'accent', 'text' with 'background' and 'card'.
+
+        // Light mode
         'light' => [
-            // 'accent'      => '#5bcefa',   // buttons, focus rings (trans flag blue)
+            // 'background'  => '#fdf3f6',   // page background (pale trans pink)
+            // 'card'        => '#ffffff',   // cards / boxes the content sits in
+            // 'text'        => '#1b2a3a',   // main text, headings (also the phone's browser bar)
+            // 'muted'       => '#5f6b7a',   // secondary text: hints, times, footer
+            // 'accent'      => '#5bcefa',   // buttons, active menu item, focus rings (trans flag blue)
             // 'accent_text' => '#0b2233',   // text on buttons
             // 'link'        => '#0a6c9e',   // links (a deeper blue so it's readable on white)
-            // 'background'  => '#fdf3f6',   // page background (pale trans pink)
+            // 'success'     => '#21804f',   // "Door open" / "Answered" badges and green confirmation boxes
+            // 'border'      => '#f5cfd8',   // card edges, dividers, input borders
+            // 'error_bg'    => '#fde8ee',   // background of error / warning boxes
+            // 'error_text'  => '#9b2340',   // text in error / warning boxes
         ],
+
+        // Dark mode
         'dark' => [
-            // 'accent' => '#f5a9b8',        // trans flag pink
-            // 'link'   => '#5bcefa',        // trans flag blue
+            // 'background'  => '#15131b',   // page background
+            // 'card'        => '#211c29',   // cards / boxes the content sits in
+            // 'text'        => '#f6f1f8',   // main text, headings (also the phone's browser bar)
+            // 'muted'       => '#b3a8bb',   // secondary text: hints, times, footer
+            // 'accent'      => '#f5a9b8',   // buttons, active menu item, focus rings (trans flag pink)
+            // 'accent_text' => '#2a1220',   // text on buttons
+            // 'link'        => '#5bcefa',   // links (trans flag blue)
+            // 'success'     => '#6fd3a4',   // "Door open" / "Answered" badges and green confirmation boxes
+            // 'border'      => '#3a3046',   // card edges, dividers, input borders
+            // 'error_bg'    => '#3d1823',   // background of error / warning boxes
+            // 'error_text'  => '#ffb8c6',   // text in error / warning boxes
         ],
     ],
 
@@ -109,6 +130,9 @@ return [
 
     // Seconds before a visitor may "knock again" if nobody has answered.
     'ring_again_after' => 60,
+
+    // Organiser → Team → "Check for updates" installs the latest code from this GitHub branch.
+    'update_branch' => 'main',
 
     // Knocks older than this are deleted automatically.
     'retention_days' => 30,

@@ -20,6 +20,7 @@ page_start(config('event_name') . ' — Someone is coming');
 
     <button type="button" class="btn secondary" id="ring" hidden>Knock again</button>
     <p class="muted small" id="ringNote"></p>
+    <p class="muted small">Keep this page open <?= help_tip('This page updates by itself and shows who is coming to let you in. If nobody has answered after ' . (int) config('ring_again_after') . ' seconds, a “Knock again” button appears to remind the organisers.') ?></p>
     <p class="small"><a href="index.php">Not you? Start again</a></p>
 </section>
 

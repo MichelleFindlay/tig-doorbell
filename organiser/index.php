@@ -22,7 +22,7 @@ page_start(app_name() . ' — Organisers', '../');
 <?php organiser_nav($org, 'door'); ?>
 
 <section class="card" id="pushCard">
-    <h2>Door alerts on this device</h2>
+    <h2>Door alerts on this device <?= help_tip('Turn on notifications so this phone or computer buzzes when a visitor knocks, even with the page closed. Use “Send test alert” to check it works. Each device is set up separately.', 'alerts') ?></h2>
     <p id="pushState" class="muted">Checking…</p>
     <div class="row">
         <button class="btn" id="enable" hidden>Enable notifications</button>
@@ -44,7 +44,7 @@ page_start(app_name() . ' — Organisers', '../');
 <?php $todayEvents = events_on(new DateTimeImmutable('today')); $openIds = array_column(events_open_now(), 'id'); ?>
 <section class="card">
     <div class="topbar" style="margin:0 0 8px">
-        <h2 style="margin:0">Today's events</h2>
+        <h2 style="margin:0">Today's events <?= help_tip('Sessions scheduled for today. “Door open” means visitors can knock for that event right now.', 'events') ?></h2>
         <a href="events.php" class="link">Manage events</a>
     </div>
     <?php if (!$todayEvents): ?>
@@ -63,7 +63,7 @@ page_start(app_name() . ' — Organisers', '../');
 </section>
 
 <section class="card">
-    <h2>At the door</h2>
+    <h2>At the door <?= help_tip('The latest knocks. Tap “I’m on my way” to tell the visitor you’re coming. Everyone else’s alert then shows you’re getting the door.', 'door') ?></h2>
     <ul class="knocks" id="knocks"><li class="muted">Loading…</li></ul>
 </section>
 

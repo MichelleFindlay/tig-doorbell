@@ -96,19 +96,19 @@ page_start('Events — ' . app_name(), '../');
 
 <?php if ($form): ?>
 <section class="card">
-    <h2><?= (int) $form['id'] > 0 ? 'Edit event' : 'Add an event' ?></h2>
+    <h2><?= (int) $form['id'] > 0 ? 'Edit event' : 'Add an event' ?> <?= help_tip('Visitors see this event on the door page from shortly before it starts until shortly after it ends, and confirm they’re here for it.', 'events') ?></h2>
     <form method="post" action="events.php">
         <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
         <input type="hidden" name="action" value="save">
         <input type="hidden" name="id" value="<?= (int) $form['id'] ?>">
 
-        <label for="title">Event name <span class="muted">(visitors confirm they're here for this)</span></label>
+        <label for="title">Event name <span class="muted">(visitors confirm they're here for this)</span> <?= help_tip('Shown as “Welcome to …” on the door page and in organisers’ alerts (“Here for …”).', '') ?></label>
         <input id="title" name="title" type="text" required maxlength="80" value="<?= h($form['title']) ?>" placeholder="e.g. TIG Monthly Meetup">
 
-        <label for="location">Location / room <span class="muted">(optional)</span></label>
+        <label for="location">Location / room <span class="muted">(optional)</span> <?= help_tip('Where the event is happening, so visitors know where to go once they’re let in.', '') ?></label>
         <input id="location" name="location" type="text" maxlength="120" value="<?= h($form['location']) ?>" placeholder="e.g. Upstairs hall, 2nd floor">
 
-        <label for="description">Details for visitors <span class="muted">(optional, shown on the door page)</span></label>
+        <label for="description">Details for visitors <span class="muted">(optional, shown on the door page)</span> <?= help_tip('Anything visitors should know while they wait, such as door times, step-free access or where to find the lift.', '') ?></label>
         <textarea id="description" name="description" rows="3" maxlength="1000" placeholder="e.g. Doors at 6:45. Lift is on the left."><?= h($form['description']) ?></textarea>
 
         <div class="grid3">
@@ -126,7 +126,7 @@ page_start('Events — ' . app_name(), '../');
             </div>
         </div>
 
-        <label for="recurrence">Repeats</label>
+        <label for="recurrence">Repeats <?= help_tip('Choose how often the session happens. The first date above sets the weekday or date it repeats on, e.g. a first date on the 2nd Tuesday repeats every 2nd Tuesday.', '') ?></label>
         <select id="recurrence" name="recurrence">
             <?php foreach (recurrence_options() as $value => $label): ?>
                 <option value="<?= h($value) ?>" <?= $form['recurrence'] === $value ? 'selected' : '' ?>><?= h($label) ?></option>
@@ -134,16 +134,16 @@ page_start('Events — ' . app_name(), '../');
         </select>
 
         <div id="repeatFields">
-            <label for="repeat_until">Repeat until <span class="muted">(optional — leave blank to repeat forever)</span></label>
+            <label for="repeat_until">Repeat until <span class="muted">(optional — leave blank to repeat forever)</span> <?= help_tip('The last date a session can happen. Leave it empty to keep repeating.', '') ?></label>
             <input id="repeat_until" name="repeat_until" type="date" value="<?= h((string) $form['repeat_until']) ?>">
 
-            <label for="skip_dates">Skip these dates <span class="muted">(optional, e.g. holidays — YYYY-MM-DD, comma separated)</span></label>
+            <label for="skip_dates">Skip these dates <span class="muted">(optional, e.g. holidays — YYYY-MM-DD, comma separated)</span> <?= help_tip('Dates with no session, such as holidays. You can also cancel a single session by tapping × next to its date in the events list.', '') ?></label>
             <input id="skip_dates" name="skip_dates" type="text" value="<?= h(str_replace(',', ', ', (string) $form['skip_dates'])) ?>" placeholder="2026-12-22, 2026-12-29">
         </div>
 
         <label class="check">
             <input type="checkbox" name="active" value="1" <?= (int) $form['active'] ? 'checked' : '' ?>>
-            <span>Active — show this event on the door page when it's on</span>
+            <span>Active — show this event on the door page when it's on <?= help_tip('Untick to pause the event without deleting it. Paused events never show on the door page.', '') ?></span>
         </label>
 
         <div class="row" style="margin-top:20px">
@@ -164,7 +164,7 @@ page_start('Events — ' . app_name(), '../');
 <?php endif; ?>
 
 <section class="card">
-    <h2>Today</h2>
+    <h2>Today <?= help_tip('Sessions happening today. “On the door page now” means visitors can knock for it at the moment.', 'visitors') ?></h2>
     <?php if (!$today): ?>
         <p class="muted">No events today.<?= config('allow_knock_without_event') ? ' Visitors will be asked to confirm they\'re here for ' . h(config('event_name')) . '.' : ' The door page is closed.' ?></p>
     <?php else: ?>
@@ -187,7 +187,7 @@ page_start('Events — ' . app_name(), '../');
 
 <section class="card">
     <div class="topbar" style="margin:0 0 8px">
-        <h2 style="margin:0">All events</h2>
+        <h2 style="margin:0">All events <?= help_tip('Tap × on an upcoming date to cancel just that session. Pause hides an event without deleting it; Delete removes it and all its sessions.', 'events') ?></h2>
         <?php if (!$form): ?><a class="btn" href="events.php?new">+ Add event</a><?php endif; ?>
     </div>
     <?php if (!$events): ?>
