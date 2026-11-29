@@ -58,7 +58,8 @@ h2 { font-size: 1.15rem; margin: 0 0 12px; }
 .muted { color: var(--muted); }
 .small { font-size: 0.875rem; text-align: center; }
 .site-footer { margin-top: 32px; font-size: 0.8rem; text-align: center; }
-.site-footer a { color: inherit; }
+.site-footer a { color: inherit; display: inline-flex; align-items: center; gap: 4px; vertical-align: bottom; }
+.site-footer .gh-mark { flex: none; }
 
 .door { font-size: 72px; text-align: center; line-height: 1; margin-bottom: 12px; }
 .door.small-door { font-size: 48px; }
