@@ -50,7 +50,7 @@ function asset_version(string $file): string
     return (string) (@filemtime(dirname(__DIR__) . '/' . $file) ?: '1');
 }
 
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.5';
 const APP_REPO_URL = 'https://github.com/MichelleFindlay/tig-doorbell';
 
 function page_end(): void
