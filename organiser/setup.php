@@ -82,7 +82,7 @@ page_start('Set up ' . app_name(), '../');
     <?php else: ?>
     <form method="post">
         <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
-        <label for="admin_word">Admin access word <span class="muted">(from config.php)</span></label>
+        <label for="admin_word">Admin access word <span class="muted">(from config.php)</span> <?= help_tip('The secret word you set as admin_access_word in config.php. It’s also needed later to add or remove organisers and to install updates.', '') ?></label>
         <input id="admin_word" name="admin_word" type="password" required autocomplete="off">
         <?php organiser_fields($username, $displayName); ?>
         <button class="btn big" type="submit">Create account</button>

@@ -107,17 +107,17 @@ page_start("{$event} — Knock knock");
             <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
 
-        <label for="name">Your name</label>
+        <label for="name">Your name <?= help_tip('The organisers see this in their alert, so they know who’s at the door. Your first name is fine.') ?></label>
         <input id="name" name="name" type="text" required maxlength="80" autocomplete="name"
                value="<?= h($name) ?>" placeholder="e.g. Sam Taylor" autofocus>
 
-        <label for="message">Anything we should know? <span class="muted">(optional)</span></label>
+        <label for="message">Anything we should know? <span class="muted">(optional)</span> <?= help_tip('A short note for the organisers, e.g. who you’re with, that you need step-free access, or that you’re running late. You can leave it blank.') ?></label>
         <textarea id="message" name="message" maxlength="300" rows="2"
                   placeholder="e.g. I'm with Alex / need step-free access"><?= h($message) ?></textarea>
 
         <?php if (count($openEvents) > 1): ?>
             <fieldset class="choices">
-                <legend>Which event are you here for?</legend>
+                <legend>Which event are you here for? <?= help_tip('More than one event is on right now. Pick yours so the right organisers know you’ve arrived.') ?></legend>
                 <?php foreach ($openEvents as $e): ?>
                     <label class="check">
                         <input type="radio" name="event_id" value="<?= (int) $e['id'] ?>" required <?= $selectedId === (int) $e['id'] ? 'checked' : '' ?>>
@@ -141,6 +141,7 @@ page_start("{$event} — Knock knock");
         </label>
 
         <button type="submit" class="btn big">Knock on the door</button>
+        <p class="muted small">What happens next? <?= help_tip('The organisers get an alert on their phones straight away. Keep the next page open: it tells you when someone is on their way to let you in.') ?></p>
     </form>
     <?php endif; ?>
 </section>

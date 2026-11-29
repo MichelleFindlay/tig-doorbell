@@ -110,6 +110,9 @@ return [
     // Seconds before a visitor may "knock again" if nobody has answered.
     'ring_again_after' => 60,
 
+    // Organiser → Team → "Check for updates" installs the latest code from this GitHub branch.
+    'update_branch' => 'main',
+
     // Knocks older than this are deleted automatically.
     'retention_days' => 30,
 

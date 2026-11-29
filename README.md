@@ -56,7 +56,7 @@ door.example.com/
 ├── manifest.php         home-screen app info (name/colours from config)
 ├── config.php           your settings: copy of config.example.php (not web-accessible, not in git)
 ├── config.example.php   template with every option documented
-├── organiser/           login, setup, dashboard, events, team ← https://door.example.com/organiser/
+├── organiser/           login, setup, dashboard, events, team, help, updates ← https://door.example.com/organiser/
 ├── api/                 JSON endpoints
 ├── assets/              CSS, JS, icons
 ├── src/                 PHP code incl. theme.php colour schemes (not web-accessible)
@@ -116,6 +116,21 @@ Only plain colour values (hex, `rgb()`, `hsl()` or CSS colour names) are accepte
 
 `data/` holds the database, including the push keys. **Don't delete or overwrite it when you upload
 updates.** If it's lost, organisers must log in and enable notifications again.
+
+### Updating from the organiser pages
+
+**Organiser → Team → Check for updates** (needs the admin access word) compares your version with the
+latest code on GitHub (the `update_branch` in `config.php`, default `main`) and installs it in one tap:
+
+- It downloads the branch from GitHub over HTTPS, checks it really is TIG Door, then copies the new files over the old ones.
+- `config.php` and everything in `data/` (database, push keys) are never touched. Database changes are applied
+  automatically on the next page load.
+- A backup zip of the current files is saved in `data/backups/` first (the newest 5 are kept), and can be
+  restored from the same page.
+- Files that were deleted upstream are left in place; they're harmless.
+
+It needs the PHP `zip` extension and PHP permission to write to the app folder. If either is missing the page
+says so, and you can keep uploading updates by FTP as before.
 
 ### Optional: command line
 
