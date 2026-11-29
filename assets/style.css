@@ -58,12 +58,18 @@ h2 { font-size: 1.15rem; margin: 0 0 12px; }
 .muted { color: var(--muted); }
 .small { font-size: 0.875rem; text-align: center; }
 .site-footer { margin-top: 32px; font-size: 0.8rem; text-align: center; }
-.footer-theme { margin-bottom: 8px; }
+.footer-theme { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-bottom: 8px; }
+.site-footer a.footer-login {
+    font-size: 0.9rem; color: var(--ink); text-decoration: none;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px;
+}
+.site-footer a.footer-login:hover { border-color: var(--accent); }
 .site-footer a { color: inherit; display: inline-flex; align-items: center; gap: 4px; vertical-align: bottom; }
 .site-footer .gh-mark { flex: none; }
 
 .door { font-size: 72px; text-align: center; line-height: 1; margin-bottom: 12px; }
 .door.small-door { font-size: 48px; }
+.door.pair { font-size: 56px; letter-spacing: 4px; }
 .door.knocking { animation: knock 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes knock {
     0%, 60%, 100% { transform: rotate(0); }

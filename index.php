@@ -73,7 +73,7 @@ $csrf = csrf_token(); // starts the session before any output
 page_start("{$event} — Knock knock");
 ?>
 <section class="card">
-    <div class="door" aria-hidden="true">🚪</div>
+    <div class="door pair" aria-hidden="true">🚪👋</div>
     <h1>Welcome to <?= h($event) ?></h1>
     <p class="lead"><?= h(config('event_tagline')) ?></p>
 
